@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skills.json",
+  "description": "Where `skills` fetches Claude skills from.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "repo": {
+      "description": "Full git URL, anything `git clone` accepts: https://…, ssh://…, git@host:owner/repo.git, file://…",
+      "type": "string",
+      "pattern": "^([a-zA-Z][a-zA-Z0-9+.-]*://\\S+|[\\w.-]+@[\\w.-]+:\\S+)$",
+      "examples": ["https://github.com/byearlybird/skills.git"]
+    },
+    "ref": {
+      "description": "Branch or tag. Default: the repo's default branch.",
+      "type": "string",
+      "minLength": 1
+    },
+    "dir": {
+      "description": "Folder in the repo that holds one folder per skill.",
+      "type": "string",
+      "minLength": 1,
+      "default": "skills"
+    }
+  },
+  "required": ["repo"],
+  "additionalProperties": false
+}

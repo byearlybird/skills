@@ -1,1 +1,63 @@
-# skills
+# @byearlybird/skills
+
+My personal library of Claude skills (in `skills/`), plus a tiny CLI that copies them into a project's `.claude/skills/` so they're committed with that project. Think shadcn, but much simpler.
+
+Requires **Node ≥20.12** and **git**. Works with npm, pnpm, Bun or Deno.
+
+## Set up a project
+
+```sh
+npm i -D @byearlybird/skills   # or: bun add -d / pnpm add -D
+```
+
+Then create `skills.json` in the project root:
+
+```json
+{
+  "$schema": "./node_modules/@byearlybird/skills/schema.json",
+  "repo": "https://github.com/byearlybird/skills.git"
+}
+```
+
+Optional: `"ref"` (branch or tag; default: the repo's default branch) and `"dir"` (folder in the repo with one folder per skill; default: `"skills"`).
+
+`repo` must be a full git URL, anything `git clone` accepts: `https://…`, `ssh://…`, `git@host:owner/repo.git`, `file://…`. Shorthands like `owner/repo` are rejected.
+
+`$schema` gives your editor autocomplete and inline errors (VS Code, JetBrains and Zed read it). `skills` also checks the file on every run and fails with the reason.
+
+## Use
+
+```sh
+npx skills list                  # available skills (✓ = already in this project)
+npx skills add typescript        # copy into .claude/skills/typescript/
+npx skills add typescript react  # several at once
+npx skills add                   # pick interactively
+```
+
+- `add` always replaces the project copy with the latest version from the configured repo and ref, so it also works as "update". Local edits are overwritten, but git keeps the history.
+- Every run does a shallow `git clone` into a temp folder (deleted afterwards), so you always get the latest skills without upgrading the package.
+
+**Private repo:** nothing extra. It uses your normal git auth (SSH keys, credential helpers). Git never prompts for a password; it fails instead.
+
+## Add a skill to the library
+
+1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus any extra files the skill needs.
+2. Commit and push. The skill is then available to `skills add <name>`.
+
+## Develop
+
+Development uses [Bun](https://bun.sh); the published package runs on Node.
+
+```sh
+bun install
+bun run dev list    # run the CLI from source, no build
+bun run test        # node --test: runs on Node, the runtime users get
+bun run typecheck
+bun fmt             # Bun's built-in formatter (bunfig.toml: 120 columns)
+bun lint            # Bun's built-in linter
+bun run build       # bundles src/ and @clack/prompts into dist/cli.js (no runtime dependencies)
+```
+
+Keep `src/` free of Bun APIs: `tsconfig.json` only loads Node types, so `Bun.*` fails the typecheck.
+
+Publish: `npm publish`. The `prepublishOnly` script checks formatting and lint, typechecks, builds, and runs the tests first. Only `dist/cli.js` and `schema.json` ship; the skills are cloned at run time.
