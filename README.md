@@ -12,7 +12,6 @@ npx skills add byearlybird/skills                              # pick interactiv
 
 - Add `-a claude-code` to skip the agent prompt, and `--copy` to copy files instead of symlinking.
 - `npx skills update` pulls the latest version. `npx skills check` exits non-zero when an update is waiting, so it works as a CI check.
-- To install from a branch, tag or commit, use `https://github.com/byearlybird/skills.git#<ref>`. The lockfile keeps the ref. `byearlybird/skills@<ref>` ignores the ref and installs from `main`. Tree URLs break on branch names that contain a `/`.
 - The CLI sends anonymous telemetry. Set `DISABLE_TELEMETRY=1` to turn it off.
 
 Private forks work the same way, through your normal git auth.
