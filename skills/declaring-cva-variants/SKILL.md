@@ -48,7 +48,3 @@ Read individual rule files for detailed explanations and code examples:
 rules/variants-for-state.md
 rules/variants-props.md
 ```
-
-## Full Compiled Document
-
-For the complete guide with all rules expanded: `AGENTS.md`
