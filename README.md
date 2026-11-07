@@ -34,6 +34,7 @@ npx skills add                   # pick interactively
 ```
 
 - `add` always replaces the project copy with the latest version from the configured repo and ref, so it also works as "update". Local edits are overwritten, but git keeps the history.
+- Files and folders whose name starts with `_` (such as a skill's `_evals/`) are for developing the skill and are not copied into the project.
 - Every run does a shallow `git clone` into a temp folder (deleted afterwards), so you always get the latest skills without upgrading the package.
 
 **Private repo:** nothing extra. It uses your normal git auth (SSH keys, credential helpers). Git never prompts for a password; it fails instead.
@@ -41,7 +42,7 @@ npx skills add                   # pick interactively
 ## Add a skill to the library
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus any extra files the skill needs.
-2. Commit and push. The skill is then available to `skills add <name>`.
+2. Commit and push. The skill is then available to `skills add <name>`. Anything the skill's users shouldn't receive, such as its `_evals/`, goes in a file or folder whose name starts with `_`.
 
 To add a rule to an existing skill, copy `rule-template.md` to `skills/<name>/rules/<section>-<description>.md` (the prefix is the rule's category, as in the skill's `SKILL.md` table) and list it in the skill's `SKILL.md` quick reference.
 

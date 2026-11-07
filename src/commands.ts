@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { cp, readFile, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import type { Library } from "./fetch.ts";
 import { parseFrontmatter } from "./frontmatter.ts";
 
@@ -20,13 +20,16 @@ export function listSkills(library: Library, cwd: string): Promise<SkillRow[]> {
   );
 }
 
-/** Replace <cwd>/.claude/skills/<name>/ with the library copy. Writes nothing if any name is unknown. */
+/**
+ * Replace <cwd>/.claude/skills/<name>/ with the library copy. Writes nothing if any name is unknown.
+ * Files and folders whose name starts with "_" (evals, authoring notes) stay in the library.
+ */
 export async function addSkills(library: Library, names: string[], cwd: string): Promise<void> {
   assertKnown(library, names);
   for (const name of names) {
     const dest = join(cwd, SKILLS_DIR, name);
     await rm(dest, { recursive: true, force: true });
-    await cp(join(library.root, name), dest, { recursive: true });
+    await cp(join(library.root, name), dest, { recursive: true, filter: (src) => !basename(src).startsWith("_") });
   }
 }
 
