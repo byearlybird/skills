@@ -1,12 +1,6 @@
 ---
 name: typescript-best-practices
-description:
-  TypeScript coding standards for writing and reviewing high-quality TypeScript.
-  Use when generating new TypeScript, reviewing a file for type-quality issues,
-  creating modules or services, converting JavaScript to TypeScript, or
-  designing an API or interface. Triggers on tasks involving type annotations,
-  any/unknown, type guards, enums, error handling, or module and export
-  structure.
+description: TypeScript coding standards for writing and reviewing high-quality TypeScript. Use when generating new TypeScript, reviewing a file for type-quality issues, creating modules or services, converting JavaScript to TypeScript, or designing an API or interface. Triggers on tasks involving type annotations, any/unknown, type guards, enums, error handling, or module and export structure.
 license: MIT
 metadata:
   author: byearlybird
