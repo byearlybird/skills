@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import schema from "../schema.json" with { type: "json" };
 
@@ -14,6 +14,7 @@ export type Config = {
 
 export const CONFIG_FILE = "skills.json";
 export const DEFAULT_REPO = "https://github.com/byearlybird/skills.git";
+const SCHEMA_PATH = "./node_modules/@byearlybird/skills/schema.json";
 
 // The pattern lives in schema.json so editors and the CLI apply the same rule.
 const GIT_URL = new RegExp(schema.properties.repo.pattern, "u");
@@ -36,7 +37,7 @@ export async function loadConfig(cwd: string): Promise<Config> {
     text = await readFile(path, "utf8");
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
-    throw new Error(`No ${CONFIG_FILE} found in ${cwd}. Create one with { "repo": "<git URL>" }.`, { cause: err });
+    throw new Error(`No ${CONFIG_FILE} found in ${cwd}. Run \`skills init\` to create one.`, { cause: err });
   }
 
   let json;
@@ -66,4 +67,19 @@ export function parseConfig(json: unknown, path = CONFIG_FILE): Config {
     throw new Error(`${path}: "dir" must be a folder path`);
   }
   return { repo, ref, dir: dir ?? "skills" };
+}
+
+export function configTemplate(repo: string): string {
+  return JSON.stringify({ $schema: SCHEMA_PATH, repo }, null, 2) + "\n";
+}
+
+/** Write skills.json. Returns false (and writes nothing) if it already exists. */
+export async function initConfig(cwd: string, repo: string): Promise<boolean> {
+  try {
+    await writeFile(join(cwd, CONFIG_FILE), configTemplate(repo), { flag: "wx" });
+    return true;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "EEXIST") return false;
+    throw err;
+  }
 }

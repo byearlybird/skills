@@ -8,9 +8,8 @@ Requires **Node ≥20.12** and **git**. Works with npm, pnpm, Bun or Deno.
 
 ```sh
 npm i -D @byearlybird/skills   # or: bun add -d / pnpm add -D
+npx skills init                # creates skills.json (or: npx skills init <git-url>)
 ```
-
-Then create `skills.json` in the project root:
 
 ```json
 {

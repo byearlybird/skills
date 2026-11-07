@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { addSkills, assertKnown, listSkills } from "../src/commands.ts";
-import { isGitUrl, loadConfig, parseConfig } from "../src/config.ts";
+import { configTemplate, initConfig, isGitUrl, loadConfig, parseConfig } from "../src/config.ts";
 import { cloneLibrary, readLibrary } from "../src/fetch.ts";
 import { parseFrontmatter } from "../src/frontmatter.ts";
 
@@ -138,8 +138,17 @@ describe("config", () => {
     await assert.rejects(loadConfig(cwd), /skills\.json isn't valid JSON/);
   });
 
-  test("explains how to create a missing config", async () => {
-    await assert.rejects(loadConfig(await tmp("nocfg")), /No skills\.json found/);
+  test("points to init when the config is missing", async () => {
+    await assert.rejects(loadConfig(await tmp("nocfg")), /skills init/);
+  });
+
+  test("init writes the template once and never overwrites", async () => {
+    const cwd = await tmp("init");
+    const path = join(cwd, "skills.json");
+    assert.equal(await initConfig(cwd, repo), true);
+    assert.equal(await readFile(path, "utf8"), configTemplate(repo));
+    assert.equal(await initConfig(cwd, "https://example.com/other.git"), false);
+    assert.equal(await readFile(path, "utf8"), configTemplate(repo));
   });
 });
 

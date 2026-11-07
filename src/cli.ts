@@ -3,13 +3,14 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import * as p from "@clack/prompts";
 import pkg from "../package.json" with { type: "json" };
-import { describeSource, loadConfig } from "./config.ts";
+import { CONFIG_FILE, DEFAULT_REPO, describeSource, initConfig, isGitUrl, loadConfig } from "./config.ts";
 import { addSkills, listSkills, SKILLS_DIR } from "./commands.ts";
 import { cloneLibrary, type Library } from "./fetch.ts";
 
 const HELP = `skills: copy Claude skills from a git repo into ./${SKILLS_DIR}/
 
 Usage:
+  skills init [git-url]      Create ${CONFIG_FILE}
   skills list                Show available skills (✓ = installed here)
   skills add [name...]       Add skills (or pick interactively). Always overwrites.
 
@@ -39,6 +40,25 @@ async function withLibrary<T>(cwd: string, fn: (library: Library) => Promise<T>)
   } finally {
     await library.cleanup();
   }
+}
+
+async function init(cwd: string, repoArg: string | undefined) {
+  let repo = repoArg;
+  if (!repo && process.stdin.isTTY) {
+    const answer = await p.text({
+      message: "Git URL of the repo that holds your skills?",
+      placeholder: DEFAULT_REPO,
+      defaultValue: DEFAULT_REPO,
+      validate: (v) => (!v || isGitUrl(v) ? undefined : "Use a full git URL, e.g. https://host/owner/repo.git"),
+    });
+    if (p.isCancel(answer)) return p.cancel("Cancelled");
+    repo = answer;
+  }
+  repo ||= DEFAULT_REPO;
+  if (!isGitUrl(repo)) throw new Error(`"${repo}" isn't a full git URL (e.g. ${DEFAULT_REPO})`);
+
+  if (await initConfig(cwd, repo)) p.log.success(`Created ${CONFIG_FILE} (repo: ${repo})`);
+  else p.log.warn(`${CONFIG_FILE} already exists, leaving it alone`);
 }
 
 function list(cwd: string) {
@@ -91,6 +111,8 @@ async function main() {
 
   const cwd = process.cwd();
   switch (command) {
+    case "init":
+      return init(cwd, args[0]);
     case "list":
       return list(cwd);
     case "add":
