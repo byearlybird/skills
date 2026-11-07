@@ -50,6 +50,8 @@ Reference these guidelines when:
   literals, `+`, or `join`; use `cx`
 - `composition-cva-for-state` - Declare state-dependent classes as `cva`
   variants, not inline ternaries
+- `composition-variant-props` - Type a component's variant props with
+  `VariantProps<typeof x>`, not hand-written unions
 
 ### 2. Class Locality (HIGH)
 

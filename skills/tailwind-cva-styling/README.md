@@ -21,6 +21,8 @@ states a component supports is visible in one place.
   literals, `+`, or `join`; use `cx`
 - `composition-cva-for-state.md` - Declare state-dependent classes as `cva`
   variants
+- `composition-variant-props.md` - Type variant props with
+  `VariantProps<typeof x>`
 
 ### Class Locality (HIGH)
 
