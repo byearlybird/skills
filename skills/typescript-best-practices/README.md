@@ -77,7 +77,6 @@ in someone else's.
 
 - `tailwind` - Tailwind class names
 - `cva` - cva variants and their prop types
-- `vercel-react-best-practices` - React and Next.js performance rules
 - `vercel-composition-patterns` - React component API design
 
 Recommended project settings: ESM throughout with explicit `.ts` specifiers,

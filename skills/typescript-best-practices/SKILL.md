@@ -32,9 +32,8 @@ Do **not** reach for this skill when:
 
 - The code is plain JavaScript with no TypeScript involved
 - Debugging a runtime error — that is a debugging task, not a typing one
-- The question is framework-specific; see `vercel-react-best-practices` and
-  `vercel-composition-patterns` for React, and `styling-conventions`
-  for class names
+- The question is framework-specific; see `vercel-composition-patterns` for
+  React, and `tailwind` and `cva` for class names
 
 ## Rule Categories by Priority
 
