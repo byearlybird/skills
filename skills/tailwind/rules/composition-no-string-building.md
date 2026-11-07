@@ -13,8 +13,9 @@ searched for. Grepping `flex-1` finds nothing when the source reads
 false negative. They also silently emit empty strings and doubled spaces, and
 they make a conditional class impossible to see at a glance.
 
-Use `cx` from `class-variance-authority`. It takes any number of arguments,
-drops falsy ones, and joins the rest.
+Use a class-joining helper: `cx` from `class-variance-authority` if the
+project has it, otherwise `clsx`. Both take any number of arguments, drop falsy
+ones, and join the rest.
 
 **Incorrect:**
 
@@ -37,6 +38,6 @@ Every utility is now a literal in the source, and the condition reads as a
 condition.
 
 When the same element has more than one or two conditional groups, that is the
-signal to reach for `cva` instead — see `composition-cva-for-state`.
+signal to declare its variants instead, with `cva` (see the `cva` skill).
 
-Reference: [cva docs](https://cva.style/docs)
+Reference: [clsx](https://github.com/lukeed/clsx)

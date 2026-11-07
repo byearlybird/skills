@@ -12,7 +12,8 @@ copies must stay in step, the missing abstraction is a component — not a share
 string. A component carries the structure, the classes, the ARIA attributes,
 and the event wiring as one unit, so none of them can drift apart.
 
-Reach for `cva` inside that component when it supports several visual states.
+Reach for `cva` inside that component when it supports several visual states
+(see the `cva` skill).
 
 **Incorrect:**
 

@@ -45,8 +45,8 @@ const typeButton = cva("flex size-6 items-center justify-center rounded-content"
 <button className={typeButton({ selected: type === value })} />;
 ```
 
-A `cva` defined at module scope is **not** a violation of
-`locality-no-class-constants`. The rule there bans opaque string aliases; a
+A `cva` defined at module scope is **not** a bare class constant (the
+`tailwind` skill's `locality-no-class-constants` rule). That rule bans opaque string aliases; a
 `cva` is a named, typed declaration of a component's visual states, and it is
 the sanctioned way to share a definition between elements.
 
@@ -56,6 +56,20 @@ unique to one element still live at that element:
 ```tsx
 <input className={entryText({ status, className: "bg-transparent outline-none" })} />
 <p className={entryText({ status, className: "cursor-text" })} />
+```
+
+When classes depend on a *combination* of variants, declare it with
+`compoundVariants` rather than a condition at the call site, so the combination
+is listed with the rest of the states:
+
+```tsx
+const button = cva("inline-flex items-center", {
+  variants: {
+    intent: { primary: "bg-accent text-on-accent", quiet: "text-text-muted" },
+    size: { sm: "h-7 px-2", md: "h-9 px-3" },
+  },
+  compoundVariants: [{ intent: "quiet", size: "sm", className: "px-1" }],
+});
 ```
 
 Reference: [cva docs](https://cva.style/docs)

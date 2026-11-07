@@ -1,8 +1,7 @@
-# Tailwind + CVA Styling
+# Tailwind
 
 Rules for Tailwind class names. They exist so that an
-element's appearance is readable from the element itself, and so that the set of
-states a component supports is visible in one place.
+element's appearance is readable from the element itself.
 
 ## Structure
 
@@ -18,11 +17,7 @@ states a component supports is visible in one place.
 ### Class Composition (CRITICAL)
 
 - `composition-no-string-building.md` - Never join class names with template
-  literals, `+`, or `join`; use `cx`
-- `composition-cva-for-state.md` - Declare state-dependent classes as `cva`
-  variants
-- `composition-variant-props.md` - Type variant props with
-  `VariantProps<typeof x>`
+  literals, `+`, or `join`; use `cx` or `clsx`
 
 ### Class Locality (HIGH)
 
@@ -47,7 +42,7 @@ states a component supports is visible in one place.
    text, so do not split them
 2. **Repetition beats a bad abstraction** — two elements that merely happen to
    match should repeat their classes
-3. **Variation is declared, not assembled** — `cva` lists every state; string
+3. **Join, don't assemble** — a helper keeps every utility a literal; string
    operators hide them
 4. **Name it or inline it** — an extraction you cannot name is a string constant
    wearing a costume
@@ -68,3 +63,7 @@ states a component supports is visible in one place.
 - `CRITICAL` - Prevents unreadable or unsearchable class strings
 - `HIGH` - Significant readability improvements
 - `MEDIUM` - Good practices for cleaner components
+
+## Related Skills
+
+- `cva` - Declaring and typing a component's visual states

@@ -39,5 +39,5 @@ are used exactly once.
 </li>
 ```
 
-The only sanctioned indirection is `cva`, and only when a definition genuinely
-varies by state — see `composition-cva-for-state`.
+The only sanctioned indirections are a component, or a `cva` when a definition
+genuinely varies by state (see the `cva` skill).

@@ -9,8 +9,8 @@ The section ID (in parentheses) is the filename prefix used to group rules.
 
 **Impact:** CRITICAL
 **Description:** How a class string is assembled when it varies. String
-operators produce unreadable diffs and silent duplicate utilities; `cx` and
-`cva` are the only sanctioned tools.
+operators produce unreadable diffs and silent duplicate utilities; a joining
+helper (`cx` or `clsx`) is the sanctioned tool.
 
 ## 2. Class Locality (locality)
 

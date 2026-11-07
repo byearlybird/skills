@@ -1,6 +1,6 @@
-# Tailwind + CVA Styling
+# Tailwind
 
-Tailwind class-name conventions using class-variance-authority (cva). Class names stay on the element they style; variation is declared with cva rather than assembled with string operators; values come from theme tokens rather than arbitrary one-offs; and styles that always travel together become a component rather than a shared string constant.
+Tailwind class-name conventions. Class names stay on the element they style; conditional classes are joined with a helper rather than string operators; values come from theme tokens rather than arbitrary one-offs; and styles that always travel together become a component rather than a shared string constant.
 
 Version 1.0.0 — byearlybird, August 2026
 
@@ -16,8 +16,9 @@ searched for. Grepping `flex-1` finds nothing when the source reads
 false negative. They also silently emit empty strings and doubled spaces, and
 they make a conditional class impossible to see at a glance.
 
-Use `cx` from `class-variance-authority`. It takes any number of arguments,
-drops falsy ones, and joins the rest.
+Use a class-joining helper: `cx` from `class-variance-authority` if the
+project has it, otherwise `clsx`. Both take any number of arguments, drop falsy
+ones, and join the rest.
 
 **Incorrect:**
 
@@ -40,130 +41,9 @@ Every utility is now a literal in the source, and the condition reads as a
 condition.
 
 When the same element has more than one or two conditional groups, that is the
-signal to reach for `cva` instead — see `composition-cva-for-state`.
+signal to declare its variants instead, with `cva` (see the `cva` skill).
 
-Reference: [cva docs](https://cva.style/docs)
-
----
-
-## Declare State-Dependent Classes As cva Variants
-
-Once a class string varies by more than a single flag, inline conditionals stop
-answering the question a reader actually has: *what are all the states this
-thing can be in?* A `cva` call answers it, because every variant is listed in
-one place.
-
-Prefer string unions over booleans for variant names. `status: { complete,
-incomplete }` extends to a third state without touching call sites; `complete:
-{ true, false }` does not, and it forces an empty `false` branch.
-
-**Incorrect:**
-
-```tsx
-<button
-  className={cx(
-    "flex size-6 items-center justify-center rounded-content",
-    selected ? "bg-surface text-text" : "text-text-disabled hover:text-text-muted",
-  )}
-/>
-```
-
-Readable at one variant, but the second and third conditions turn this into a
-thicket, and nothing names the states.
-
-**Correct:**
-
-```tsx
-const typeButton = cva("flex size-6 items-center justify-center rounded-content", {
-  variants: {
-    selected: {
-      true: "bg-surface text-text",
-      false: "text-text-disabled hover:text-text-muted",
-    },
-  },
-});
-
-<button className={typeButton({ selected: type === value })} />;
-```
-
-A `cva` defined at module scope is **not** a violation of
-`locality-no-class-constants`. The rule there bans opaque string aliases; a
-`cva` is a named, typed declaration of a component's visual states, and it is
-the sanctioned way to share a definition between elements.
-
-`cva`'s `className` argument appends element-specific utilities, so the classes
-unique to one element still live at that element:
-
-```tsx
-<input className={entryText({ status, className: "bg-transparent outline-none" })} />
-<p className={entryText({ status, className: "cursor-text" })} />
-```
-
-Reference: [cva docs](https://cva.style/docs)
-
----
-
-## Type Variant Props With VariantProps
-
-A component built on a `cva` already declares its variants once, in the `cva`
-call. Writing the same unions again in the props type gives them two sources of
-truth: add a `size` to the `cva` and the props don't accept it, or remove one
-and the props still promise it. `VariantProps<typeof x>` derives the props from
-the `cva` itself, so the two cannot disagree.
-
-**Incorrect:**
-
-```tsx
-const button = cva("inline-flex items-center rounded-content", {
-  variants: {
-    intent: { primary: "bg-accent text-on-accent", quiet: "text-text-muted" },
-    size: { sm: "h-7 px-2 text-label", md: "h-9 px-3 text-body" },
-  },
-});
-
-type ButtonProps = ComponentProps<"button"> & {
-  intent?: "primary" | "quiet";
-  size?: "sm" | "md";
-};
-```
-
-The unions repeat the `cva` by hand, and nothing fails when they stop matching.
-
-**Correct:**
-
-```tsx
-import { cva, type VariantProps } from "class-variance-authority";
-
-const button = cva("inline-flex items-center rounded-content", {
-  variants: {
-    intent: { primary: "bg-accent text-on-accent", quiet: "text-text-muted" },
-    size: { sm: "h-7 px-2 text-label", md: "h-9 px-3 text-body" },
-  },
-  defaultVariants: { intent: "primary", size: "md" },
-});
-
-type ButtonProps = ComponentProps<"button"> & VariantProps<typeof button>;
-
-export function Button({ intent, size, className, ...props }: ButtonProps) {
-  return <button className={button({ intent, size, className })} {...props} />;
-}
-```
-
-Adding a variant to the `cva` now adds the prop, with no second edit.
-
-`VariantProps` makes every variant optional and also allows `null`, because
-`cva` falls back to `defaultVariants` for both. Give each variant a default so
-an omitted prop still renders a deliberate state. When a caller must choose, say
-so in the type instead of relying on the default:
-
-```tsx
-type BadgeProps = ComponentProps<"span"> &
-  Omit<VariantProps<typeof badge>, "status"> & {
-    status: NonNullable<VariantProps<typeof badge>["status"]>;
-  };
-```
-
-Reference: [cva TypeScript docs](https://cva.style/docs/getting-started/typescript)
+Reference: [clsx](https://github.com/lukeed/clsx)
 
 ---
 
@@ -203,8 +83,8 @@ are used exactly once.
 </li>
 ```
 
-The only sanctioned indirection is `cva`, and only when a definition genuinely
-varies by state — see `composition-cva-for-state`.
+The only sanctioned indirections are a component, or a `cva` when a definition
+genuinely varies by state (see the `cva` skill).
 
 ---
 
@@ -312,7 +192,8 @@ copies must stay in step, the missing abstraction is a component — not a share
 string. A component carries the structure, the classes, the ARIA attributes,
 and the event wiring as one unit, so none of them can drift apart.
 
-Reach for `cva` inside that component when it supports several visual states.
+Reach for `cva` inside that component when it supports several visual states
+(see the `cva` skill).
 
 **Incorrect:**
 

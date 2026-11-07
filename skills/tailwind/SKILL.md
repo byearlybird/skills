@@ -1,28 +1,24 @@
 ---
-name: tailwind-cva-styling
-description:
-  Tailwind class-name conventions using class-variance-authority (cva). Use when writing or
-  reviewing any component that carries className, when a class string is being
-  built conditionally, or when a block of markup keeps repeating the same styles.
-  Triggers on tasks involving Tailwind utilities, arbitrary values like
-  w-[10px], class-variance-authority, cva variants, or extracting a styled
-  component.
+name: tailwind
+description: Tailwind class-name conventions. Use when writing or reviewing any component that carries className, when a class string is being built conditionally, or when a block of markup keeps repeating the same styles. Triggers on tasks involving Tailwind utilities, arbitrary values like w-[10px], cx or clsx, or extracting a styled component.
 license: MIT
 metadata:
   author: byearlybird
   version: '1.0.0'
 ---
 
-# Tailwind + CVA Styling
+# Tailwind
 
-Class names stay where they are used. When a class string needs to vary, that
-variation is declared with `cva`, never assembled with string operators. When a
-group of styles always travels together, it becomes a component rather than a
-shared string.
+Class names stay where they are used. When a class string needs to vary, it is
+joined with a helper, never assembled with string operators. When a group of
+styles always travels together, it becomes a component rather than a shared
+string.
 
 The point is that a reader looking at an element can see what it looks like
-without following an indirection, and a reader looking at a `cva` can see every
-state the thing supports in one place.
+without following an indirection.
+
+For components with several visual states, the `cva` skill covers declaring
+them as variants.
 
 ## When to Apply
 
@@ -35,23 +31,19 @@ Reference these guidelines when:
 
 ## Rule Categories by Priority
 
-| Priority | Category            | Impact   | Prefix        |
-| -------- | ------------------- | -------- | ------------- |
-| 1        | Class Composition   | CRITICAL | `composition-`|
-| 2        | Class Locality      | HIGH     | `locality-`   |
-| 3        | Theme Tokens        | HIGH     | `tokens-`     |
-| 4        | Component Extraction| MEDIUM   | `extraction-` |
+| Priority | Category             | Impact   | Prefix         |
+| -------- | -------------------- | -------- | -------------- |
+| 1        | Class Composition    | CRITICAL | `composition-` |
+| 2        | Class Locality       | HIGH     | `locality-`    |
+| 3        | Theme Tokens         | HIGH     | `tokens-`      |
+| 4        | Component Extraction | MEDIUM   | `extraction-`  |
 
 ## Quick Reference
 
 ### 1. Class Composition (CRITICAL)
 
 - `composition-no-string-building` - Never join class names with template
-  literals, `+`, or `join`; use `cx`
-- `composition-cva-for-state` - Declare state-dependent classes as `cva`
-  variants, not inline ternaries
-- `composition-variant-props` - Type a component's variant props with
-  `VariantProps<typeof x>`, not hand-written unions
+  literals, `+`, or `join`; use `cx` or `clsx`
 
 ### 2. Class Locality (HIGH)
 
