@@ -20,13 +20,17 @@ export function listSkills(library: Library, cwd: string): Promise<SkillRow[]> {
   );
 }
 
-/** Replace <cwd>/.claude/skills/<name>/ with the library copy. Writes nothing if any name is unknown. */
+/**
+ * Replace <cwd>/.claude/skills/<name>/ with the library copy. Writes nothing if any name is unknown.
+ * A skill's evals/ folder (its test cases) stays in the library.
+ */
 export async function addSkills(library: Library, names: string[], cwd: string): Promise<void> {
   assertKnown(library, names);
   for (const name of names) {
+    const src = join(library.root, name);
     const dest = join(cwd, SKILLS_DIR, name);
     await rm(dest, { recursive: true, force: true });
-    await cp(join(library.root, name), dest, { recursive: true });
+    await cp(src, dest, { recursive: true, filter: (path) => path !== join(src, "evals") });
   }
 }
 

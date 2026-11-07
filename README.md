@@ -28,12 +28,13 @@ Optional: `"ref"` (branch or tag; default: the repo's default branch) and `"dir"
 
 ```sh
 npx skills list                  # available skills (✓ = already in this project)
-npx skills add typescript        # copy into .claude/skills/typescript/
-npx skills add typescript react  # several at once
+npx skills add writing-typescript                # copy into .claude/skills/writing-typescript/
+npx skills add styling-with-tailwind declaring-cva-variants  # several at once
 npx skills add                   # pick interactively
 ```
 
 - `add` always replaces the project copy with the latest version from the configured repo and ref, so it also works as "update". Local edits are overwritten, but git keeps the history.
+- A skill's `evals/` folder holds its test cases (the layout `claude plugin eval` reads) and is not copied into the project.
 - Every run does a shallow `git clone` into a temp folder (deleted afterwards), so you always get the latest skills without upgrading the package.
 
 **Private repo:** nothing extra. It uses your normal git auth (SSH keys, credential helpers). Git never prompts for a password; it fails instead.
@@ -41,7 +42,9 @@ npx skills add                   # pick interactively
 ## Add a skill to the library
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus any extra files the skill needs.
-2. Commit and push. The skill is then available to `skills add <name>`.
+2. Commit and push. The skill is then available to `skills add <name>`. Test cases go in `skills/<name>/evals/`, which `skills add` leaves out.
+
+To add a rule to an existing skill, copy `rule-template.md` to `skills/<name>/rules/<section>-<description>.md` (the prefix is the rule's category, as in the skill's `SKILL.md` table) and list it in the skill's `SKILL.md` quick reference.
 
 ## Develop
 
