@@ -1,7 +1,7 @@
 ---
 name: tailwind-cva-styling
 description:
-  Tailwind class-name conventions for this workspace. Use when writing or
+  Tailwind class-name conventions using class-variance-authority (cva). Use when writing or
   reviewing any component that carries className, when a class string is being
   built conditionally, or when a block of markup keeps repeating the same styles.
   Triggers on tasks involving Tailwind utilities, arbitrary values like
@@ -13,7 +13,7 @@ metadata:
   version: '1.0.0'
 ---
 
-# Styling Conventions
+# Tailwind + CVA Styling
 
 Class names stay where they are used. When a class string needs to vary, that
 variation is declared with `cva`, never assembled with string operators. When a

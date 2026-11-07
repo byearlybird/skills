@@ -1,6 +1,6 @@
-# Styling Conventions
+# Tailwind + CVA Styling
 
-House rules for Tailwind class names in this workspace. They exist so that an
+Rules for Tailwind class names. They exist so that an
 element's appearance is readable from the element itself, and so that the set of
 states a component supports is visible in one place.
 

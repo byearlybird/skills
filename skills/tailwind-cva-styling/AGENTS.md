@@ -1,6 +1,6 @@
-# Styling Conventions
+# Tailwind + CVA Styling
 
-Tailwind class-name conventions for this workspace. Class names stay on the element they style; variation is declared with cva rather than assembled with string operators; values come from theme tokens rather than arbitrary one-offs; and styles that always travel together become a component rather than a shared string constant.
+Tailwind class-name conventions using class-variance-authority (cva). Class names stay on the element they style; variation is declared with cva rather than assembled with string operators; values come from theme tokens rather than arbitrary one-offs; and styles that always travel together become a component rather than a shared string constant.
 
 Version 1.0.0 — byearlybird, August 2026
 
