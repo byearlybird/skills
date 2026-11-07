@@ -43,6 +43,8 @@ npx skills add                   # pick interactively
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus any extra files the skill needs.
 2. Commit and push. The skill is then available to `skills add <name>`.
 
+To add a rule to an existing skill, copy `rule-template.md` to `skills/<name>/rules/<section>-<description>.md` (the prefix must match a section in `rules/_sections.md`), list it in the skill's `SKILL.md` quick reference, and regenerate `AGENTS.md`.
+
 ## Develop
 
 Development uses [Bun](https://bun.sh); the published package runs on Node.

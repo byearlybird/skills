@@ -2,7 +2,7 @@
 title: Rule Title Here
 impact: MEDIUM
 impactDescription: brief description of impact
-tags: composition, components
+tags: topic, keyword
 ---
 
 ## Rule Title Here
@@ -11,13 +11,13 @@ Brief explanation of the rule and why it matters.
 
 **Incorrect:**
 
-```tsx
+```ts
 // Bad code example
 ```
 
 **Correct:**
 
-```tsx
+```ts
 // Good code example
 ```
 
