@@ -55,8 +55,8 @@ catch (error) {
 
 Declare the fields and assign them in the body. TypeScript's parameter-property
 shorthand (`constructor(public field: string)`) is more compact, but it is not
-erasable syntax, so it is a compile error under this workspace's
-`erasableSyntaxOnly`.
+erasable syntax, so it is a compile error under `erasableSyntaxOnly`, which
+is worth enabling.
 
 Set `name` explicitly — it is what appears in a stack trace and in most
 logging output, and it does not follow from the class name on its own.

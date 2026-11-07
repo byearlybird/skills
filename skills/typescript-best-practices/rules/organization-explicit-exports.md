@@ -38,5 +38,5 @@ export { validateEmail } from "./validation.ts";
 The file now reads as a table of contents, and publishing something new is a
 deliberate line.
 
-Note the `.ts` extension: this workspace is ESM throughout, and specifiers are
-written exactly as resolved.
+Note the `.ts` extension: prefer ESM throughout, with specifiers written
+exactly as resolved.

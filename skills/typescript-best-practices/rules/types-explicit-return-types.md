@@ -40,8 +40,7 @@ every local is noise, and locals have no consumers to protect.
 
 **React components are exempt.** A component's return type is inferred reliably
 from its JSX, the useful annotation (`ReactElement | null`) says nothing a
-reader did not already know from the `return`, and no component in this
-workspace carries one. Annotate a component only when it returns something
+reader did not already know from the `return`, so leave it off. Annotate a component only when it returns something
 other than JSX, or when the union of its returns is genuinely surprising.
 
 ```tsx

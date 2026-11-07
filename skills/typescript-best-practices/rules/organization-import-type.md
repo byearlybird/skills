@@ -7,7 +7,7 @@ tags: typescript, modules, imports
 
 ## Mark Type-Only Imports With import type
 
-Under `verbatimModuleSyntax` — which this workspace enables — the compiler does
+Under `verbatimModuleSyntax` — which is worth enabling — the compiler does
 not guess which imports are erasable. An import written as a value import is
 emitted as one, so importing a type through it leaves a runtime `import` of a
 module that may have side effects, or may not exist at runtime at all.

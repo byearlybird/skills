@@ -1,6 +1,6 @@
 # TypeScript Best Practices
 
-Coding standards for TypeScript in this workspace. They exist so that a mistake
+Coding standards for TypeScript. They exist so that a mistake
 becomes a build error in the file that caused it, rather than a runtime surprise
 in someone else's.
 
@@ -79,7 +79,8 @@ in someone else's.
 - `vercel-react-best-practices` - React and Next.js performance rules
 - `vercel-composition-patterns` - React component API design
 
-Workspace settings these rules assume: ESM throughout with explicit `.ts`
-specifiers, and `verbatimModuleSyntax` enabled. Note that
-`noUncheckedIndexedAccess` is **not** set, so an index access is typed as
-present whether or not it is.
+Recommended project settings: ESM throughout with explicit `.ts` specifiers,
+and `verbatimModuleSyntax` and `erasableSyntaxOnly` enabled in `tsconfig.json`.
+These rules read well without them, but with them the compiler enforces several
+of the rules for you. Consider `noUncheckedIndexedAccess` too: without it, an
+index access is typed as present whether or not it is.

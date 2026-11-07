@@ -13,9 +13,9 @@ a runtime object that survives into the bundle, and a *numeric* enum is worse
 than useless as a constraint: its type accepts arbitrary numbers, and its values
 are meaningless in a log or on the wire.
 
-Enums are also not erasable syntax, so this workspace rejects them outright:
-`erasableSyntaxOnly` is enabled in `tsconfig.base.json`, and an `enum`
-declaration is a compile error before any of the above applies.
+Enums are also not erasable syntax. Enabling `erasableSyntaxOnly` in
+`tsconfig.json` is recommended: it makes an `enum` declaration a compile error,
+so this rule enforces itself.
 
 **Incorrect:**
 

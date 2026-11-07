@@ -128,8 +128,7 @@ every local is noise, and locals have no consumers to protect.
 
 **React components are exempt.** A component's return type is inferred reliably
 from its JSX, the useful annotation (`ReactElement | null`) says nothing a
-reader did not already know from the `return`, and no component in this
-workspace carries one. Annotate a component only when it returns something
+reader did not already know from the `return`, so leave it off. Annotate a component only when it returns something
 other than JSX, or when the union of its returns is genuinely surprising.
 
 ```tsx
@@ -194,9 +193,9 @@ a runtime object that survives into the bundle, and a *numeric* enum is worse
 than useless as a constraint: its type accepts arbitrary numbers, and its values
 are meaningless in a log or on the wire.
 
-Enums are also not erasable syntax, so this workspace rejects them outright:
-`erasableSyntaxOnly` is enabled in `tsconfig.base.json`, and an `enum`
-declaration is a compile error before any of the above applies.
+Enums are also not erasable syntax. Enabling `erasableSyntaxOnly` in
+`tsconfig.json` is recommended: it makes an `enum` declaration a compile error,
+so this rule enforces itself.
 
 **Incorrect:**
 
@@ -337,8 +336,8 @@ catch (error) {
 
 Declare the fields and assign them in the body. TypeScript's parameter-property
 shorthand (`constructor(public field: string)`) is more compact, but it is not
-erasable syntax, so it is a compile error under this workspace's
-`erasableSyntaxOnly`.
+erasable syntax, so it is a compile error under `erasableSyntaxOnly`, which
+is worth enabling.
 
 Set `name` explicitly — it is what appears in a stack trace and in most
 logging output, and it does not follow from the class name on its own.
@@ -430,8 +429,8 @@ export { validateEmail } from "./validation.ts";
 The file now reads as a table of contents, and publishing something new is a
 deliberate line.
 
-Note the `.ts` extension: this workspace is ESM throughout, and specifiers are
-written exactly as resolved.
+Note the `.ts` extension: prefer ESM throughout, with specifiers written
+exactly as resolved.
 
 ---
 
@@ -475,7 +474,7 @@ anyway.
 
 ## Mark Type-Only Imports With import type
 
-Under `verbatimModuleSyntax` — which this workspace enables — the compiler does
+Under `verbatimModuleSyntax` — which is worth enabling — the compiler does
 not guess which imports are erasable. An import written as a value import is
 emitted as one, so importing a type through it leaves a runtime `import` of a
 module that may have side effects, or may not exist at runtime at all.
