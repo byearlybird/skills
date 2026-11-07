@@ -1,6 +1,6 @@
 ---
 name: styling-with-tailwind
-description: Tailwind class-string conventions. Use when writing or reviewing any component that carries className, when a class string is being built conditionally, or when a block of markup keeps repeating the same styles. Triggers on tasks involving Tailwind utilities, arbitrary values like w-[10px], cx or clsx, or extracting a styled component.
+description: Rules for writing Tailwind className strings in JSX. Keep classes on the element they style, join conditional classes with a helper instead of template literals or +, extract a component when styles repeat, and use theme tokens over arbitrary values. Use this whenever you write, edit or review a React/JSX/TSX component styled with Tailwind, even a small one or a one-line tweak, and especially when a class depends on a prop or state (active, selected, disabled, complete, error), when markup repeats the same utilities, or when clsx, cx, cn or values like w-[13px] come up.
 license: MIT
 metadata:
   author: byearlybird

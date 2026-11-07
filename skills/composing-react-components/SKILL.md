@@ -1,6 +1,6 @@
 ---
 name: composing-react-components
-description: React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.
+description: Rules for designing React component APIs by composition. Use compound components that share state through context instead of boolean props, children instead of render props, explicit variant components, and React 19 APIs (no forwardRef, use() for context). Use this whenever you build or refactor a reusable React component, especially one whose props keep piling up (showHeader, isCompact, renderFooter), a component made of parts like Tabs, Modal, Menu, Accordion or Select, or a context provider, even when the user only asks to add one more prop.
 license: MIT
 metadata:
   author: vercel

@@ -1,6 +1,6 @@
 ---
 name: writing-typescript
-description: TypeScript coding standards for writing and reviewing high-quality TypeScript. Use when generating new TypeScript, reviewing a file for type-quality issues, creating modules or services, converting JavaScript to TypeScript, or designing an API or interface. Triggers on tasks involving type annotations, any/unknown, type guards, enums, error handling, or module and export structure.
+description: Rules for type-safe TypeScript. Prefer unknown over any, type guards over as-casts, Result types for expected failures, string unions over enums, named exports, import type, explicit return types on exports. Use this whenever you write, convert, refactor or review .ts or .tsx code, including parsing JSON, env vars or other untrusted input, converting JavaScript to TypeScript, designing a module's exports or error handling, or choosing between enums, unions and as const. Not for plain JavaScript or runtime debugging.
 license: MIT
 metadata:
   author: byearlybird

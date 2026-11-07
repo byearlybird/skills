@@ -1,6 +1,6 @@
 ---
 name: declaring-cva-variants
-description: Conventions for class-variance-authority (cva) variants. Use when a component's classes depend on state or props, when declaring or reviewing a cva call, or when typing a component's variant props. Triggers on tasks involving cva, variants, compoundVariants, defaultVariants, or VariantProps.
+description: Rules for class-variance-authority (cva). Declare every visual state of a component as a cva variant, combinations in compoundVariants, and type the props with VariantProps instead of hand-written unions. Use this whenever a component's Tailwind classes change with a prop such as variant, intent, size, tone, status or state, when building a Button, Badge, Alert, Tag, Chip or Input with several looks, or when writing or reviewing cva, compoundVariants, defaultVariants or VariantProps, even if the user never says cva.
 license: MIT
 metadata:
   author: byearlybird
