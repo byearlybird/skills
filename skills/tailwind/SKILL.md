@@ -42,8 +42,8 @@ Reference these guidelines when:
 
 ### 1. Class Composition (CRITICAL)
 
-- `composition-no-string-building` - Never join class names with template
-  literals, `+`, or `join`; use `cx` or `clsx`
+- `composition-no-string-building` - Never build class names at the call site with template
+  literals, `+`, or `join`; use a joining helper such as `cx` or `clsx`
 
 ### 2. Class Locality (HIGH)
 

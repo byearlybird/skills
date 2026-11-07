@@ -16,8 +16,8 @@ element's appearance is readable from the element itself.
 
 ### Class Composition (CRITICAL)
 
-- `composition-no-string-building.md` - Never join class names with template
-  literals, `+`, or `join`; use `cx` or `clsx`
+- `composition-no-string-building.md` - Never build class names at the call site with template
+  literals, `+`, or `join`; use a joining helper such as `cx` or `clsx`
 
 ### Class Locality (HIGH)
 
