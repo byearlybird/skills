@@ -1,14 +1,28 @@
 # Tailwind
 
-Tailwind class-name conventions. Class names stay on the element they style; conditional classes are joined with a helper rather than string operators; values come from theme tokens rather than arbitrary one-offs; and styles that always travel together become a component rather than a shared string constant.
+Tailwind class-string conventions. Class strings stay on the element they style; conditional classes are joined with a helper rather than string operators; values come from theme tokens rather than arbitrary one-offs; and styles that always travel together become a component rather than a shared string constant.
 
-Version 1.0.0 — byearlybird, August 2026
+Version 1.0.0 — byearlybird
+
+---
+
+## Table of Contents
+
+1. [Class Composition](#1-class-composition-critical) — **CRITICAL**
+   - 1.1 [Never Assemble Class Strings With String Operators](#never-assemble-class-strings-with-string-operators)
+2. [Class Locality](#2-class-locality-high) — **HIGH**
+   - 2.1 [Write Class Strings On The Element They Style](#write-class-strings-on-the-element-they-style)
+   - 2.2 [Never Assign A Bare Class String To A Constant](#never-assign-a-bare-class-string-to-a-constant)
+3. [Theme Tokens](#3-theme-tokens-high) — **HIGH**
+   - 3.1 [Prefer Theme Tokens Over Arbitrary Values](#prefer-theme-tokens-over-arbitrary-values)
+4. [Component Extraction](#4-component-extraction-medium) — **MEDIUM**
+   - 4.1 [Styles That Always Travel Together Belong To A Component](#styles-that-always-travel-together-belong-to-a-component)
 
 ---
 
 # 1. Class Composition (CRITICAL)
 
-## Never Build Class Names With String Operators
+## Never Assemble Class Strings With String Operators
 
 Template literals, `+`, and `join` all produce class strings that cannot be
 searched for. Grepping `flex-1` finds nothing when the source reads
@@ -52,7 +66,7 @@ they are used, and every class passed to `cx` is still a literal at the call
 site.
 
 When the same element has more than one or two conditional groups, that is the
-signal to declare its variants instead, with `cva` (see the `cva` skill).
+signal to declare its variants instead, with `cva` (see the `declaring-cva-variants` skill).
 
 Reference: [clsx](https://github.com/lukeed/clsx)
 
@@ -60,7 +74,7 @@ Reference: [clsx](https://github.com/lukeed/clsx)
 
 # 2. Class Locality (HIGH)
 
-## Write Class Names On The Element They Style
+## Write Class Strings On The Element They Style
 
 The value of utility classes is that markup and appearance are the same text.
 Moving the string anywhere else — a constant above the component, a helper that
@@ -95,7 +109,7 @@ are used exactly once.
 ```
 
 The only sanctioned indirections are a component, or a `cva` when a definition
-genuinely varies by state (see the `cva` skill).
+genuinely varies by state (see the `declaring-cva-variants` skill).
 
 ---
 
@@ -204,7 +218,7 @@ string. A component carries the structure, the classes, the ARIA attributes,
 and the event wiring as one unit, so none of them can drift apart.
 
 Reach for `cva` inside that component when it supports several visual states
-(see the `cva` skill).
+(see the `declaring-cva-variants` skill).
 
 **Incorrect:**
 

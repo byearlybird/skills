@@ -72,7 +72,7 @@ function list(cwd: string) {
 function add(cwd: string, names: string[]) {
   // The picker needs a terminal; fail before cloning rather than mid-prompt.
   if (names.length === 0 && !process.stdin.isTTY) {
-    throw new Error("Name at least one skill (e.g. `skills add typescript`); the picker needs a terminal.");
+    throw new Error("Name at least one skill (e.g. `skills add writing-typescript`); the picker needs a terminal.");
   }
   return withLibrary(cwd, async (library) => {
     let chosen = names;

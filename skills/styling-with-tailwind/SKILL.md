@@ -1,6 +1,6 @@
 ---
-name: tailwind
-description: Tailwind class-name conventions. Use when writing or reviewing any component that carries className, when a class string is being built conditionally, or when a block of markup keeps repeating the same styles. Triggers on tasks involving Tailwind utilities, arbitrary values like w-[10px], cx or clsx, or extracting a styled component.
+name: styling-with-tailwind
+description: Tailwind class-string conventions. Use when writing or reviewing any component that carries className, when a class string is being built conditionally, or when a block of markup keeps repeating the same styles. Triggers on tasks involving Tailwind utilities, arbitrary values like w-[10px], cx or clsx, or extracting a styled component.
 license: MIT
 metadata:
   author: byearlybird
@@ -9,7 +9,7 @@ metadata:
 
 # Tailwind
 
-Class names stay where they are used. When a class string needs to vary, it is
+Class strings stay where they are used. When a class string needs to vary, it is
 joined with a helper, never assembled with string operators. When a group of
 styles always travels together, it becomes a component rather than a shared
 string.
@@ -17,7 +17,7 @@ string.
 The point is that a reader looking at an element can see what it looks like
 without following an indirection.
 
-For components with several visual states, the `cva` skill covers declaring
+For components with several visual states, the `declaring-cva-variants` skill covers declaring
 them as variants.
 
 ## When to Apply
@@ -42,7 +42,7 @@ Reference these guidelines when:
 
 ### 1. Class Composition (CRITICAL)
 
-- `composition-no-string-building` - Never build class names at the call site with template
+- `composition-no-string-building` - Never build class strings at the call site with template
   literals, `+`, or `join`; use a joining helper such as `cx` or `clsx`
 
 ### 2. Class Locality (HIGH)

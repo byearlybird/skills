@@ -28,8 +28,8 @@ Optional: `"ref"` (branch or tag; default: the repo's default branch) and `"dir"
 
 ```sh
 npx skills list                  # available skills (✓ = already in this project)
-npx skills add typescript-best-practices        # copy into .claude/skills/typescript-best-practices/
-npx skills add tailwind cva  # several at once
+npx skills add writing-typescript                # copy into .claude/skills/writing-typescript/
+npx skills add styling-with-tailwind declaring-cva-variants  # several at once
 npx skills add                   # pick interactively
 ```
 

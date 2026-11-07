@@ -1,11 +1,11 @@
 ---
-title: Never Build Class Names With String Operators
+title: Never Assemble Class Strings With String Operators
 impact: CRITICAL
 impactDescription: keeps class strings greppable and free of silent duplicates
 tags: tailwind, classnames, cx
 ---
 
-## Never Build Class Names With String Operators
+## Never Assemble Class Strings With String Operators
 
 Template literals, `+`, and `join` all produce class strings that cannot be
 searched for. Grepping `flex-1` finds nothing when the source reads
@@ -49,6 +49,6 @@ they are used, and every class passed to `cx` is still a literal at the call
 site.
 
 When the same element has more than one or two conditional groups, that is the
-signal to declare its variants instead, with `cva` (see the `cva` skill).
+signal to declare its variants instead, with `cva` (see the `declaring-cva-variants` skill).
 
 Reference: [clsx](https://github.com/lukeed/clsx)

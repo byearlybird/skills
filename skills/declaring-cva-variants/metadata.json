@@ -1,7 +1,6 @@
 {
   "version": "1.0.0",
   "organization": "byearlybird",
-  "date": "November 2026",
   "abstract": "Conventions for class-variance-authority (cva). Every visual state of a component is declared as a cva variant, combinations go in compoundVariants, and the component's props are typed from the cva with VariantProps.",
   "references": [
     "https://cva.style/docs",

@@ -2,7 +2,15 @@
 
 Conventions for class-variance-authority (cva). Every visual state of a component is declared as a cva variant, combinations go in compoundVariants, and the component's props are typed from the cva with VariantProps.
 
-Version 1.0.0 — byearlybird, November 2026
+Version 1.0.0 — byearlybird
+
+---
+
+## Table of Contents
+
+1. [Variants](#1-variants-critical) — **CRITICAL**
+   - 1.1 [Declare State-Dependent Classes As cva Variants](#declare-state-dependent-classes-as-cva-variants)
+   - 1.2 [Type Variant Props With VariantProps](#type-variant-props-with-variantprops)
 
 ---
 
@@ -49,7 +57,7 @@ const typeButton = cva("flex size-6 items-center justify-center rounded-content"
 ```
 
 A `cva` defined at module scope is **not** a bare class constant (the
-`tailwind` skill's `locality-no-class-constants` rule). That rule bans opaque string aliases; a
+`styling-with-tailwind` skill's `locality-no-class-constants` rule). That rule bans opaque string aliases; a
 `cva` is a named, typed declaration of a component's visual states, and it is
 the sanctioned way to share a definition between elements.
 

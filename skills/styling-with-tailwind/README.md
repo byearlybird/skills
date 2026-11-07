@@ -1,6 +1,6 @@
 # Tailwind
 
-Rules for Tailwind class names. They exist so that an
+Rules for Tailwind class strings. They exist so that an
 element's appearance is readable from the element itself.
 
 ## Structure
@@ -16,7 +16,7 @@ element's appearance is readable from the element itself.
 
 ### Class Composition (CRITICAL)
 
-- `composition-no-string-building.md` - Never build class names at the call site with template
+- `composition-no-string-building.md` - Never build class strings at the call site with template
   literals, `+`, or `join`; use a joining helper such as `cx` or `clsx`
 
 ### Class Locality (HIGH)
@@ -66,4 +66,4 @@ element's appearance is readable from the element itself.
 
 ## Related Skills
 
-- `cva` - Declaring and typing a component's visual states
+- `declaring-cva-variants` - Declaring and typing a component's visual states

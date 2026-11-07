@@ -2,7 +2,30 @@
 
 TypeScript coding standards that lean on the compiler rather than on discipline. Types describe what is actually known, expected failures appear in return types instead of being thrown past their callers, and module boundaries are written out explicitly so a package's surface is readable.
 
-Version 1.0.0 — byearlybird, August 2026
+Version 1.0.0 — byearlybird
+
+---
+
+## Table of Contents
+
+1. [Type Safety](#1-type-safety-critical) — **CRITICAL**
+   - 1.1 [Prefer unknown Over any](#prefer-unknown-over-any)
+   - 1.2 [Narrow With Type Guards, Not Assertions](#narrow-with-type-guards-not-assertions)
+   - 1.3 [Annotate Return Types On Exported Functions](#annotate-return-types-on-exported-functions)
+   - 1.4 [Use const Assertions For Literal Values](#use-const-assertions-for-literal-values)
+   - 1.5 [Prefer String Literal Unions To Enums](#prefer-string-literal-unions-to-enums)
+2. [Error Handling](#2-error-handling-high) — **HIGH**
+   - 2.1 [Return A Result For Expected Failures](#return-a-result-for-expected-failures)
+   - 2.2 [Give Errors A Class And Fields](#give-errors-a-class-and-fields)
+3. [Code Organization](#3-code-organization-medium) — **MEDIUM**
+   - 3.1 [One Concept Per File](#one-concept-per-file)
+   - 3.2 [List Exports Explicitly In Barrel Files](#list-exports-explicitly-in-barrel-files)
+   - 3.3 [Prefer Named Imports To Default Imports](#prefer-named-imports-to-default-imports)
+   - 3.4 [Mark Type-Only Imports With import type](#mark-type-only-imports-with-import-type)
+   - 3.5 [Order A Module Types, Constants, Implementation](#order-a-module-types-constants-implementation)
+4. [Language Idioms](#4-language-idioms-low) — **LOW**
+   - 4.1 [Reach Through Optional Values With ?. And ??](#reach-through-optional-values-with--and-)
+   - 4.2 [Iterate Arrays With for...of Or Array Methods](#iterate-arrays-with-forof-or-array-methods)
 
 ---
 
@@ -553,7 +576,7 @@ than spread across a parameter list.
 
 ---
 
-# 4. Language Idioms (LOW-MEDIUM)
+# 4. Language Idioms (LOW)
 
 ## Reach Through Optional Values With ?. And ??
 

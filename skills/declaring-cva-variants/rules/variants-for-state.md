@@ -46,7 +46,7 @@ const typeButton = cva("flex size-6 items-center justify-center rounded-content"
 ```
 
 A `cva` defined at module scope is **not** a bare class constant (the
-`tailwind` skill's `locality-no-class-constants` rule). That rule bans opaque string aliases; a
+`styling-with-tailwind` skill's `locality-no-class-constants` rule). That rule bans opaque string aliases; a
 `cva` is a named, typed declaration of a component's visual states, and it is
 the sanctioned way to share a definition between elements.
 

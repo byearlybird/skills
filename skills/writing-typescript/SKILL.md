@@ -1,5 +1,5 @@
 ---
-name: typescript-best-practices
+name: writing-typescript
 description: TypeScript coding standards for writing and reviewing high-quality TypeScript. Use when generating new TypeScript, reviewing a file for type-quality issues, creating modules or services, converting JavaScript to TypeScript, or designing an API or interface. Triggers on tasks involving type annotations, any/unknown, type guards, enums, error handling, or module and export structure.
 license: MIT
 metadata:
@@ -32,8 +32,8 @@ Do **not** reach for this skill when:
 
 - The code is plain JavaScript with no TypeScript involved
 - Debugging a runtime error — that is a debugging task, not a typing one
-- The question is framework-specific; see `vercel-composition-patterns` for
-  React, and `tailwind` and `cva` for class names
+- The question is framework-specific; see `composing-react-components` for
+  React, and `styling-with-tailwind` and `declaring-cva-variants` for class strings
 
 ## Rule Categories by Priority
 

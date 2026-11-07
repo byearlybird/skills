@@ -1,11 +1,11 @@
 ---
-title: Write Class Names On The Element They Style
+title: Write Class Strings On The Element They Style
 impact: HIGH
 impactDescription: lets a reader see what an element looks like without chasing an indirection
 tags: tailwind, classnames, readability
 ---
 
-## Write Class Names On The Element They Style
+## Write Class Strings On The Element They Style
 
 The value of utility classes is that markup and appearance are the same text.
 Moving the string anywhere else — a constant above the component, a helper that
@@ -40,4 +40,4 @@ are used exactly once.
 ```
 
 The only sanctioned indirections are a component, or a `cva` when a definition
-genuinely varies by state (see the `cva` skill).
+genuinely varies by state (see the `declaring-cva-variants` skill).

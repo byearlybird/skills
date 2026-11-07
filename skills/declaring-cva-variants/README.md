@@ -34,4 +34,4 @@ can't drift from those states.
 
 ## Related Skills
 
-- `tailwind` - Where class strings live and how they are joined
+- `styling-with-tailwind` - Where class strings live and how they are joined

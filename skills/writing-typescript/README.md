@@ -75,9 +75,9 @@ in someone else's.
 
 ## Related
 
-- `tailwind` - Tailwind class names
-- `cva` - cva variants and their prop types
-- `vercel-composition-patterns` - React component API design
+- `styling-with-tailwind` - Tailwind class strings
+- `declaring-cva-variants` - cva variants and their prop types
+- `composing-react-components` - React component API design
 
 Recommended project settings: ESM throughout with explicit `.ts` specifiers,
 and `verbatimModuleSyntax` and `erasableSyntaxOnly` enabled in `tsconfig.json`.
