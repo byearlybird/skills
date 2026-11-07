@@ -4,7 +4,7 @@
   "description": "Copy Claude skills from a git repo into a project's .claude/skills/",
   "type": "module",
   "bin": {
-    "skills": "./dist/cli.js"
+    "skills": "dist/cli.js"
   },
   "files": [
     "dist/cli.js",
