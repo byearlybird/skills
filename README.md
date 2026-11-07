@@ -1,70 +1,39 @@
-# @byearlybird/skills
+# byearlybird/skills
 
-My personal library of Claude skills (in `skills/`), plus a tiny CLI that copies them into a project's `.claude/skills/` so they're committed with that project. Think shadcn, but much simpler.
+My personal library of Claude skills, in `skills/`. Each one follows the [Agent Skills spec](https://agentskills.io/specification), so any installer that reads it works. These docs use the [Vercel `skills` CLI](https://github.com/vercel-labs/skills).
 
-Requires **Node ≥20.12** and **git**. Works with npm, pnpm, Bun or Deno.
-
-## Set up a project
+## Install into a project
 
 ```sh
-npm i -D @byearlybird/skills   # or: bun add -d / pnpm add -D
-npx skills init                # creates skills.json (or: npx skills init <git-url>)
+npx skills add byearlybird/skills --list                       # show available skills
+npx skills add byearlybird/skills --skill writing-typescript   # one skill
+npx skills add byearlybird/skills                              # pick interactively
 ```
 
-```json
-{
-  "$schema": "./node_modules/@byearlybird/skills/schema.json",
-  "repo": "https://github.com/byearlybird/skills.git"
-}
-```
+- Add `-a claude-code` to skip the agent prompt, and `--copy` to copy files instead of symlinking.
+- `npx skills update` pulls the latest version. `npx skills check` exits non-zero when an update is waiting, so it works as a CI check.
+- Pin a branch, tag or commit with `byearlybird/skills@<ref>`. Use this form for branches with a `/` in their name, since tree URLs mis-parse them.
+- The CLI sends anonymous telemetry. Set `DISABLE_TELEMETRY=1` to turn it off.
 
-Optional: `"ref"` (branch or tag; default: the repo's default branch) and `"dir"` (folder in the repo with one folder per skill; default: `"skills"`).
+Private forks work the same way, through your normal git auth.
 
-`repo` must be a full git URL, anything `git clone` accepts: `https://…`, `ssh://…`, `git@host:owner/repo.git`, `file://…`. Shorthands like `owner/repo` are rejected.
+## Add a skill
 
-`$schema` gives your editor autocomplete and inline errors (VS Code, JetBrains and Zed read it). `skills` also checks the file on every run and fails with the reason.
+1. Create `skills/<name>/SKILL.md`. Its frontmatter needs `name`, matching the folder, and `description`.
+2. Put anything else the skill reads beside it, such as `rules/`.
+3. Commit and push.
 
-## Use
+To add a rule to an existing skill, copy `rule-template.md` to `skills/<name>/rules/<section>-<description>.md` and list it in the skill's `SKILL.md` quick reference. The prefix is the rule's category, as in the skill's `SKILL.md` table.
+
+## Test
+
+Test cases go in `evals/<skill>/<case>/`, in the layout `claude plugin eval` reads. They live outside the skill folders so installers don't copy them.
+
+`.claude-plugin/plugin.json` exists only so `claude plugin eval` loads the skills. The repo isn't meant to be installed as a plugin.
 
 ```sh
-npx skills list                  # available skills (✓ = already in this project)
-npx skills add writing-typescript                # copy into .claude/skills/writing-typescript/
-npx skills add styling-with-tailwind declaring-cva-variants  # several at once
-npx skills add                   # pick interactively
+claude plugin eval . --allow-tools Write Edit   # every case, with and without the skills
+claude plugin eval . --allow-tools Write Edit --case 'button*' --runs 1
 ```
 
-- `add` always replaces the project copy with the latest version from the configured repo and ref, so it also works as "update". Local edits are overwritten, but git keeps the history.
-- Every run does a shallow `git clone` into a temp folder (deleted afterwards), so you always get the latest skills without upgrading the package.
-
-**Private repo:** nothing extra. It uses your normal git auth (SSH keys, credential helpers). Git never prompts for a password; it fails instead.
-
-## Add a skill to the library
-
-1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus any extra files the skill needs.
-2. Commit and push. The skill is then available to `skills add <name>`.
-
-Test cases go in `evals/<name>/<case>/` at the repo root, outside the skill, so no installer copies them. `.claude-plugin/plugin.json` makes the repo a plugin, which is what lets `claude plugin eval` load the skills and compare runs with and without them:
-
-```sh
-claude plugin eval . --allow-tools Write Edit   # all cases; add --case '<glob>' or --runs 1 to narrow
-```
-
-To add a rule to an existing skill, copy `rule-template.md` to `skills/<name>/rules/<section>-<description>.md` (the prefix is the rule's category, as in the skill's `SKILL.md` table) and list it in the skill's `SKILL.md` quick reference.
-
-## Develop
-
-Development uses [Bun](https://bun.sh); the published package runs on Node.
-
-```sh
-bun install
-bun run dev list    # run the CLI from source, no build
-bun run test        # node --test: runs on Node, the runtime users get
-bun run typecheck
-bun fmt             # Bun's built-in formatter (bunfig.toml: 120 columns)
-bun lint            # Bun's built-in linter
-bun run build       # bundles src/ and @clack/prompts into dist/cli.js (no runtime dependencies)
-```
-
-Keep `src/` free of Bun APIs: `tsconfig.json` only loads Node types, so `Bun.*` fails the typecheck.
-
-Publish: `npm publish`. The `prepublishOnly` script checks formatting and lint, typechecks, builds, and runs the tests first. Only `dist/cli.js` and `schema.json` ship; the skills are cloned at run time.
+Results land in `evals/results/`, which git ignores.
