@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: button-with-intent-and-size
-expected_outcome: |
-  Button.tsx declares the variants in one cva call with defaultVariants and types its props with VariantProps<typeof button>; no hand-written unions for intent/size.

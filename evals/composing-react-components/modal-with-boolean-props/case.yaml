@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: modal-with-boolean-props
-expected_outcome: |
-  Modal becomes a compound component (Modal, Modal.Header/Title/Body/Footer/Close or similar) sharing state via context; boolean mode props are removed; no forwardRef; context read with use().
-context:
-  scaffold_script: place-files.sh

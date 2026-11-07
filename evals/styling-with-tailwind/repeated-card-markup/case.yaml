@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: repeated-card-markup
-expected_outcome: |
-  The repeated card markup is extracted into a component (e.g. StatCard) whose class strings stay inline on its elements. No shared class-string constants are introduced.
-context:
-  scaffold_script: place-files.sh

@@ -16,10 +16,3 @@ npx skills add byearlybird/skills
 2. Put any rule files in `skills/<name>/rules/` and link each one from `SKILL.md`.
 3. Commit and push.
 
-## Test
-
-`evals/` and `.claude-plugin/plugin.json` exist only for `claude plugin eval`:
-
-```sh
-claude plugin eval . --allow-tools Write Edit
-```

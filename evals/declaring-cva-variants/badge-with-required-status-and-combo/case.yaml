@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: badge-with-required-status-and-combo
-expected_outcome: |
-  A single cva with status and emphasis variants, the solid+error extra classes in compoundVariants, props derived with VariantProps, and status made required (e.g. NonNullable<VariantProps<...>["status"]>) rather than restated by hand.

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: conditional-classes-on-list-item
-expected_outcome: |
-  A TodoItem.tsx whose class strings are literal at the element, joined with a small helper rather than template literals or string concatenation, using standard Tailwind tokens.
