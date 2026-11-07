@@ -1,10 +1,3 @@
----
-title: Prefer Named Imports To Default Imports
-impact: MEDIUM
-impactDescription: keeps one name for one thing across the codebase
-tags: typescript, modules, imports
----
-
 ## Prefer Named Imports To Default Imports
 
 A default export has no name at the definition site, so every importer invents

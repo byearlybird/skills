@@ -1,10 +1,3 @@
----
-title: Declare State-Dependent Classes As cva Variants
-impact: CRITICAL
-impactDescription: puts every visual state of a component in one readable table
-tags: tailwind, classnames, cva, variants
----
-
 ## Declare State-Dependent Classes As cva Variants
 
 Once a class string varies by more than a single flag, inline conditionals stop

@@ -1,10 +1,3 @@
----
-title: Styles That Always Travel Together Belong To A Component
-impact: MEDIUM
-impactDescription: turns repeated markup into a named thing with a testable API
-tags: tailwind, classnames, composition
----
-
 ## Styles That Always Travel Together Belong To A Component
 
 When the same block of markup and classes appears more than once, and the two

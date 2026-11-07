@@ -1,10 +1,3 @@
----
-title: Type Variant Props With VariantProps
-impact: HIGH
-impactDescription: keeps a component's props and its cva variants from drifting apart
-tags: tailwind, cva, variants, typescript, props
----
-
 ## Type Variant Props With VariantProps
 
 A component built on a `cva` already declares its variants once, in the `cva`

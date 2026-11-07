@@ -1,10 +1,3 @@
----
-title: Never Assemble Class Strings With String Operators
-impact: CRITICAL
-impactDescription: keeps class strings greppable and free of silent duplicates
-tags: tailwind, classnames, cx
----
-
 ## Never Assemble Class Strings With String Operators
 
 Template literals, `+`, and `join` all produce class strings that cannot be

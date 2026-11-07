@@ -1,10 +1,3 @@
----
-title: Never Assign A Bare Class String To A Constant
-impact: HIGH
-impactDescription: prevents constants that fossilize a coincidence into a contract
-tags: tailwind, classnames, duplication
----
-
 ## Never Assign A Bare Class String To A Constant
 
 Extracting a repeated class string looks like removing duplication, but two

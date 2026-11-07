@@ -1,10 +1,3 @@
----
-title: Use const Assertions For Literal Values
-impact: MEDIUM
-impactDescription: preserves the exact values a config object was written with
-tags: typescript, types, literals
----
-
 ## Use const Assertions For Literal Values
 
 TypeScript widens literals in object properties by default: `mode: "production"`

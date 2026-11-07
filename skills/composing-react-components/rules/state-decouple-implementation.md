@@ -1,10 +1,3 @@
----
-title: Decouple State Management from UI
-impact: MEDIUM
-impactDescription: enables swapping state implementations without changing UI
-tags: composition, state, architecture
----
-
 ## Decouple State Management from UI
 
 The provider component should be the only place that knows how state is managed.

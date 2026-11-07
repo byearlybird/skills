@@ -1,10 +1,3 @@
----
-title: Prefer Theme Tokens Over Arbitrary Values
-impact: HIGH
-impactDescription: keeps sizes, colors, and type on the shared scale so the UI stays consistent
-tags: tailwind, tokens, arbitrary-values, theme
----
-
 ## Prefer Theme Tokens Over Arbitrary Values
 
 An arbitrary value like `w-[10px]` or `text-[#9a948d]` is a one-off. It sits off

@@ -1,10 +1,3 @@
----
-title: Use Compound Components
-impact: HIGH
-impactDescription: enables flexible composition without prop drilling
-tags: composition, compound-components, architecture
----
-
 ## Use Compound Components
 
 Structure complex components as compound components with a shared context. Each

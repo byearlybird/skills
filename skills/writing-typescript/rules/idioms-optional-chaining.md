@@ -1,10 +1,3 @@
----
-title: Reach Through Optional Values With ?. And ??
-impact: LOW
-impactDescription: replaces hand-written null checks that quietly disagree about zero and empty string
-tags: typescript, idioms, nullish
----
-
 ## Reach Through Optional Values With ?. And ??
 
 Manual guards get the edge cases wrong in a way that is hard to see. `a && a.b`

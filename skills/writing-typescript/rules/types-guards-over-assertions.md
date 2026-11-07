@@ -1,10 +1,3 @@
----
-title: Narrow With Type Guards, Not Assertions
-impact: CRITICAL
-impactDescription: replaces an unchecked claim with a check the compiler trusts for a reason
-tags: typescript, types, narrowing
----
-
 ## Narrow With Type Guards, Not Assertions
 
 `as` is not a conversion. It is an assertion that you know better than the

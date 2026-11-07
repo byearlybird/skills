@@ -1,10 +1,3 @@
----
-title: Prefer String Literal Unions To Enums
-impact: MEDIUM
-impactDescription: avoids a runtime construct and a numeric type that accepts wrong numbers
-tags: typescript, types, enums
----
-
 ## Prefer String Literal Unions To Enums
 
 A union of string literals is a type and nothing else — it compiles to nothing,

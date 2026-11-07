@@ -1,10 +1,3 @@
----
-title: Mark Type-Only Imports With import type
-impact: MEDIUM
-impactDescription: keeps type imports from surviving as runtime imports
-tags: typescript, modules, imports
----
-
 ## Mark Type-Only Imports With import type
 
 Under `verbatimModuleSyntax` — which is worth enabling — the compiler does

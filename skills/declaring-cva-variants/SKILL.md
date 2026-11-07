@@ -4,7 +4,6 @@ description: Conventions for class-variance-authority (cva) variants. Use when a
 license: MIT
 metadata:
   author: byearlybird
-  version: '1.0.0'
 ---
 
 # cva
@@ -17,34 +16,11 @@ promise a state the `cva` doesn't have.
 Pair with the `styling-with-tailwind` skill, which covers where class strings live and how
 they are joined.
 
-## When to Apply
-
-Reference these guidelines when:
-
-- A class string depends on more than one condition, prop, or state
-- Writing or reviewing a `cva` call
-- Typing the props of a component built on a `cva`
-
-## Rule Categories by Priority
-
-| Priority | Category | Impact   | Prefix      |
-| -------- | -------- | -------- | ----------- |
-| 1        | Variants | CRITICAL | `variants-` |
-
 ## Quick Reference
 
 ### 1. Variants (CRITICAL)
 
-- `variants-for-state` - Declare state-dependent classes as `cva` variants, not
+- [`variants-for-state`](rules/variants-for-state.md) - Declare state-dependent classes as `cva` variants, not
   inline ternaries; combinations go in `compoundVariants`
-- `variants-props` - Type a component's variant props with
+- [`variants-props`](rules/variants-props.md) - Type a component's variant props with
   `VariantProps<typeof x>`, not hand-written unions
-
-## How to Use
-
-Read individual rule files for detailed explanations and code examples:
-
-```
-rules/variants-for-state.md
-rules/variants-props.md
-```

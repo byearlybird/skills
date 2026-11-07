@@ -1,10 +1,3 @@
----
-title: Give Errors A Class And Fields
-impact: HIGH
-impactDescription: lets a handler branch on what failed instead of matching message strings
-tags: typescript, errors, classes
----
-
 ## Give Errors A Class And Fields
 
 `throw new Error(\`Invalid \${field}\`)` records what happened only in prose. A

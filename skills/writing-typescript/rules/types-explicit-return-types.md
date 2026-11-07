@@ -1,10 +1,3 @@
----
-title: Annotate Return Types On Exported Functions
-impact: HIGH
-impactDescription: makes a module's contract deliberate rather than a by-product of its body
-tags: typescript, types, api
----
-
 ## Annotate Return Types On Exported Functions
 
 Inference is excellent inside a module and wrong at its boundary. An inferred

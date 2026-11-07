@@ -1,10 +1,3 @@
----
-title: One Concept Per File
-impact: MEDIUM
-impactDescription: makes a definition findable from its name alone
-tags: typescript, modules, organization
----
-
 ## One Concept Per File
 
 A file should be nameable after the thing it defines. When `user.ts` holds the

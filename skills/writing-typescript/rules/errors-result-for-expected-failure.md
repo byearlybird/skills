@@ -1,10 +1,3 @@
----
-title: Return A Result For Expected Failures
-impact: HIGH
-impactDescription: puts recoverable failure in the type, where a caller cannot forget it
-tags: typescript, errors, result
----
-
 ## Return A Result For Expected Failures
 
 A thrown error is invisible to the type system. Nothing in a signature says a

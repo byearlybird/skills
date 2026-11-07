@@ -1,10 +1,3 @@
----
-title: Iterate Arrays With for...of Or Array Methods
-impact: LOW
-impactDescription: avoids string keys, inherited properties, and unspecified order
-tags: typescript, idioms, iteration
----
-
 ## Iterate Arrays With for...of Or Array Methods
 
 `for...in` enumerates *keys*, as strings, including inherited enumerable ones,

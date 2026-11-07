@@ -1,10 +1,3 @@
----
-title: Order A Module Types, Constants, Implementation
-impact: LOW
-impactDescription: lets a reader learn the vocabulary before the logic that uses it
-tags: typescript, modules, organization
----
-
 ## Order A Module Types, Constants, Implementation
 
 A module read top to bottom should introduce its vocabulary before the code

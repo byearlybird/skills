@@ -1,10 +1,3 @@
----
-title: List Exports Explicitly In Barrel Files
-impact: MEDIUM
-impactDescription: keeps a package's public surface visible and its unused code droppable
-tags: typescript, modules, exports
----
-
 ## List Exports Explicitly In Barrel Files
 
 `export *` makes the public API of a package a question you can only answer by

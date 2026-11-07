@@ -1,10 +1,3 @@
----
-title: Prefer unknown Over any
-impact: CRITICAL
-impactDescription: keeps the compiler checking code that handles untrusted input
-tags: typescript, types, safety
----
-
 ## Prefer unknown Over any
 
 `any` does not describe a value — it switches the checker off for every

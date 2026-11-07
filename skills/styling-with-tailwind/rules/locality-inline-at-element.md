@@ -1,10 +1,3 @@
----
-title: Write Class Strings On The Element They Style
-impact: HIGH
-impactDescription: lets a reader see what an element looks like without chasing an indirection
-tags: tailwind, classnames, readability
----
-
 ## Write Class Strings On The Element They Style
 
 The value of utility classes is that markup and appearance are the same text.
