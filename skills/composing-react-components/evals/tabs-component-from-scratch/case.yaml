@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tabs-component-from-scratch
+expected_outcome: |
+  A compound Tabs component (Tabs, Tabs.List, Tabs.Tab, Tabs.Panel) with state lifted into the Tabs provider and shared via context; children for composition rather than renderTab props; use() rather than useContext; no forwardRef.

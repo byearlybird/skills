@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: convert-js-module-to-ts
+expected_outcome: |
+  inventory.ts uses a string literal union (or as const) instead of an enum, named exports instead of the default export, for...of or array methods instead of for...in, unknown instead of any, and no `as` assertions.
+context:
+  scaffold_script: place-files.sh
