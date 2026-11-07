@@ -48,8 +48,8 @@ const FILES = {
   "README.md": "readme",
   "skills/typescript/SKILL.md": md("typescript", "TS rules"),
   "skills/typescript/ref/extra.md": "extra",
-  "skills/typescript/_evals/case/prompt.md": "library only",
-  "skills/typescript/ref/_draft.md": "library only",
+  "skills/typescript/evals/case/prompt.md": "library only",
+  "skills/typescript/ref/evals/nested.md": "copied: only the top-level evals/ is skipped",
   "skills/react/SKILL.md": md("react", "React rules"),
   "skills/broken/notes.md": "no SKILL.md here",
 };
@@ -162,8 +162,8 @@ describe("add / list", () => {
 
     await addSkills(lib, ["typescript"], cwd);
     assert.equal(await readFile(join(dir, "ref/extra.md"), "utf8"), "extra");
-    assert.equal(existsSync(join(dir, "_evals")), false);
-    assert.equal(existsSync(join(dir, "ref/_draft.md")), false);
+    assert.equal(existsSync(join(dir, "evals")), false);
+    assert.equal(existsSync(join(dir, "ref/evals/nested.md")), true);
 
     await writeFile(join(dir, "SKILL.md"), "local edit");
     await writeFile(join(dir, "stale.md"), "old");
