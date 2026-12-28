@@ -87,9 +87,8 @@ at the cause.
 - Order: types, constants, main function, then helpers.
 - Use named exports, and list them by name in barrel files, never `export *`.
 - Use `reduce` only for simple totals; otherwise write a loop.
-- Comments explain why (a constraint, workaround, tradeoff or invariant), and
-  match the surrounding code's density. Update or delete a comment your change
-  makes inaccurate.
+- Comments explain why (a constraint, workaround, tradeoff or invariant).
+  Update or delete a comment your change makes inaccurate.
 - Write a TODO only when it names a ticket or a clear condition.
 
 ## Before finishing
