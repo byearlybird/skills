@@ -1,7 +1,7 @@
 ---
 name: writing-typescript
 description: Conventions for readable, type-safe TypeScript. Covers naming conditions, early returns, modeling states as unions, returning Result for expected failures, and module layout. Use when writing, refactoring or reviewing .ts or .tsx code, including parsing untrusted input, designing a module's exports or error handling, or simplifying hard-to-read code. Not for plain JavaScript or runtime debugging.
-license: MIT
+license: Apache-2.0
 metadata:
   author: nickrmurphy
 ---

@@ -1,7 +1,7 @@
 ---
 name: pruning-comments
 description: Rules for deleting and trimming code comments. Removes comments by default and keeps only what the code cannot say. Use when asked to prune, trim, strip or clean up comments, and on comments in code you have just written or changed.
-license: MIT
+license: Apache-2.0
 metadata:
   author: nickrmurphy
 ---
